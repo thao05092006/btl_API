@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "AnNhien": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "api/rooms",
+      "applicationUrl": "http://127.0.0.1:5187",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

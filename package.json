@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node tests/hotel.test.cjs && node tests/auth.test.cjs && node tests/lifecycle.test.cjs && node tests/stability.test.cjs",
+    "qa": "node tools/qa.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.58.2"
+  }
+}

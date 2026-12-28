@@ -1,0 +1,98 @@
+[
+  {
+    "id": "R1",
+    "number": "101",
+    "floor": 1,
+    "roomType": "Tiêu chuẩn Đôi",
+    "capacity": 2,
+    "housekeeping": "CLEAN"
+  },
+  {
+    "id": "R2",
+    "number": "102",
+    "floor": 1,
+    "roomType": "Tiêu chuẩn Đôi",
+    "capacity": 2,
+    "housekeeping": "CLEAN"
+  },
+  {
+    "id": "R3",
+    "number": "103",
+    "floor": 1,
+    "roomType": "Tiêu chuẩn Đôi",
+    "capacity": 2,
+    "housekeeping": "CLEAN"
+  },
+  {
+    "id": "R4",
+    "number": "104",
+    "floor": 1,
+    "roomType": "Cao cấp Ban công",
+    "capacity": 2,
+    "housekeeping": "CLEAN"
+  },
+  {
+    "id": "R5",
+    "number": "201",
+    "floor": 2,
+    "roomType": "Cao cấp Ban công",
+    "capacity": 2,
+    "housekeeping": "CLEAN"
+  },
+  {
+    "id": "R6",
+    "number": "202",
+    "floor": 2,
+    "roomType": "Cao cấp Ban công",
+    "capacity": 2,
+    "housekeeping": "CLEAN"
+  },
+  {
+    "id": "R7",
+    "number": "203",
+    "floor": 2,
+    "roomType": "Gia đình 3 khách",
+    "capacity": 3,
+    "housekeeping": "CLEAN"
+  },
+  {
+    "id": "R8",
+    "number": "204",
+    "floor": 2,
+    "roomType": "Cao cấp Ban công",
+    "capacity": 2,
+    "housekeeping": "CLEAN"
+  },
+  {
+    "id": "R9",
+    "number": "301",
+    "floor": 3,
+    "roomType": "Suite Vườn",
+    "capacity": 4,
+    "housekeeping": "CLEAN"
+  },
+  {
+    "id": "R10",
+    "number": "302",
+    "floor": 3,
+    "roomType": "Suite Vườn",
+    "capacity": 4,
+    "housekeeping": "CLEAN"
+  },
+  {
+    "id": "R11",
+    "number": "303",
+    "floor": 3,
+    "roomType": "Gia đình 3 khách",
+    "capacity": 3,
+    "housekeeping": "CLEAN"
+  },
+  {
+    "id": "R12",
+    "number": "304",
+    "floor": 3,
+    "roomType": "Tiêu chuẩn Đôi",
+    "capacity": 2,
+    "housekeeping": "CLEAN"
+  }
+]

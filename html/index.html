@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%231F4B3F%27/%3E%3Cpath d=%27M9 24V10a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14M6 24h20M14 13h4M14 17h4%27 fill=%27none%27 stroke=%27%23F7F6F2%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E" />
+  <title>Tổng quan khách sạn · Khách sạn An Nhiên</title>
+  <meta name="description" content="Hệ thống quản lý Khách sạn An Nhiên: tổng quan vận hành trong ngày, công suất phòng 7/30 ngày, lịch phòng, nhận trả phòng và cổng khách lưu trú." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+
+  <!-- Mobile Header Bar (< 1024px) -->
+  <header class="mobile-bar" aria-label="Thanh điều hướng di động">
+    <button
+      type="button"
+      id="mobile-menu-open"
+      class="mobile-menu-btn"
+      aria-controls="sidebar-rail"
+      aria-expanded="false"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="4" x2="20" y1="12" y2="12" />
+        <line x1="4" x2="20" y1="6" y2="6" />
+        <line x1="4" x2="20" y1="18" y2="18" />
+      </svg>
+      <span>Menu</span>
+    </button>
+    <span class="mobile-brand">Khách sạn An Nhiên</span>
+    <span id="mobile-role-badge" class="status-badge status-badge--info">Admin</span>
+  </header>
+
+  <div id="rail-backdrop" class="rail-backdrop" aria-hidden="true"></div>
+
+  <div id="app-shell" class="app-shell">
+    <!-- Left Boutique Navigation Rail (Transforms into Topbar in Guest Portal on Desktop) -->
+    <aside id="sidebar-rail" class="rail" aria-label="Menu điều hướng và chế độ xem">
+      <div class="rail-header">
+        <a href="index.html" class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+              <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+              <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+              <path d="M10 6h4" />
+              <path d="M10 10h4" />
+              <path d="M10 14h4" />
+              <path d="M10 18h4" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">An Nhiên</span>
+            <span id="brand-sub" class="brand-sub">Boutique · 12 phòng</span>
+          </span>
+        </a>
+        <button
+          type="button"
+          id="mobile-menu-close"
+          class="rail-close-btn"
+          aria-label="Đóng menu điều hướng"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Internal Staff Navigation (7 Modules filtered dynamically by state.permissions) -->
+      <nav id="rail-nav-staff" class="rail-nav-stack" aria-label="Phân hệ quản trị khách sạn">
+        <div class="rail-nav-group" data-nav-group="ops">
+          <p class="rail-nav-heading">Vận hành hằng ngày</p>
+          <ul class="nav-list">
+            <li data-nav-permission="dashboard">
+              <a href="index.html" class="nav-link" aria-current="page">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="7" height="9" x="3" y="3" rx="1" />
+                  <rect width="7" height="5" x="14" y="3" rx="1" />
+                  <rect width="7" height="9" x="14" y="12" rx="1" />
+                  <rect width="7" height="5" x="3" y="16" rx="1" />
+                </svg>
+                <span class="nav-link-label">Tổng quan</span>
+              </a>
+            </li>
+            <li data-nav-permission="calendar">
+              <a href="lich-phong.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 2v4" />
+                  <path d="M16 2v4" />
+                  <rect width="18" height="18" x="3" y="4" rx="2" />
+                  <path d="M3 10h18" />
+                  <path d="M8 14h.01" />
+                  <path d="M12 14h.01" />
+                  <path d="M16 14h.01" />
+                  <path d="M8 18h.01" />
+                  <path d="M12 18h.01" />
+                  <path d="M16 18h.01" />
+                </svg>
+                <span class="nav-link-label">Lịch phòng</span>
+              </a>
+            </li>
+            <li data-nav-permission="booking">
+              <a href="dat-phong.html" class="nav-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z" />
+                  <path d="m9 10 2 2 4-4" />
+                </svg>
+                <span class="nav-link-label">Đặt phòng</span>
+              </a>
+            </li>
+            <li data-nav-permission="manageHousekeeping">
+              <a class="nav-link" href="buong-phong.html">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 20h18" />
+                  <path d="M5 16l4-7 7 4-3 6" />
+                  <path d="M13 11l5-9" />
+                </svg>
+                <span class="nav-link-label">Buồng phòng</span>
+              </a>
+            </li>
+            <li data-nav-permission="stay">
+              <a class="nav-link" href="luu-tru.html">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+                  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />
+                </svg>
+                <span class="nav-link-label">Lưu trú & Lễ tân</span>
+                </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="rail-nav-group" data-nav-group="manage">
+          <p class="rail-nav-heading">Phòng & Tài chính</p>
+          <ul class="nav-list">
+            <li data-nav-permission="rooms">
+              <button type="button" class="nav-link nav-link--btn" data-module="rooms">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" />
+                  <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" />
+                  <path d="M12 4v6" />
+                  <path d="M2 18h20" />
+                </svg>
+                <span class="nav-link-label">Phòng & Bảng giá</span>
+              </button>
+            </li>
+            <li data-nav-permission="billing">
+              <a class="nav-link" href="thanh-toan.html">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+                  <path d="M14 8H8" />
+                  <path d="M16 12H8" />
+                  <path d="M13 16H8" />
+                </svg>
+                <span class="nav-link-label">Folio &amp; Hóa đơn</span>
+              </a>
+            </li>
+            <li data-nav-permission="reports">
+              <a class="nav-link" href="bao-cao.html">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 3v18h18" />
+                  <path d="M18 17V9" />
+                  <path d="M13 17V5" />
+                  <path d="M8 17v-3" />
+                </svg>
+                <span class="nav-link-label">Báo cáo</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Dedicated Guest Self-Service Navigation (Shown ONLY in Khách role) -->
+      <nav id="rail-nav-guest" class="rail-nav-guest" aria-label="Điều hướng cổng khách lưu trú" hidden>
+        <ul class="nav-list nav-list--guest">
+          <li data-nav-permission="portal">
+            <a href="index.html" class="nav-link" aria-current="page">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+                <path d="M13 5v2" />
+                <path d="M13 17v2" />
+                <path d="M13 11v2" />
+              </svg>
+              <span class="nav-link-label">Đặt phòng của tôi</span>
+            </a>
+          </li>
+          <li data-nav-permission="availability">
+            <a href="#lich-phong" class="nav-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 4h3a2 2 0 0 1 2 2v14" />
+                <path d="M2 20h3" />
+                <path d="M13 20h9" />
+                <path d="M10 12v.01" />
+                <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z" />
+              </svg>
+              <span class="nav-link-label">Phòng còn trống</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Footer: Unified Account Card + Separated Demo Mode Switcher -->
+      <div class="rail-footer">
+        <section class="rail-account-card" aria-label="Thông tin tài khoản hiện tại">
+          <span id="rail-account-avatar" class="rail-account-avatar" data-role-tone="admin" aria-hidden="true">AD</span>
+          <div class="rail-account-info">
+            <div class="rail-account-row">
+              <strong id="rail-account-name" class="rail-account-name">Quản trị viên</strong>
+              <span id="rail-demo-pill" class="rail-demo-pill">Demo</span>
+            </div>
+            <div class="rail-account-meta">
+              <span class="sim-dot" aria-hidden="true"></span>
+              <span id="rail-account-role">Admin</span>
+              <span class="rail-account-sep" aria-hidden="true">·</span>
+              <span id="rail-session-meta" class="sim-meta tabular">12:30 · 26/12</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="rail-sim-panel" aria-label="Chế độ Demo: chuyển vai trò vận hành">
+          <div class="sim-header-row">
+            <span class="rail-role-label" id="rail-role-heading">Chế độ Demo · Đổi vai trò</span>
+          </div>
+          <div class="role-pill-list" role="group" aria-labelledby="rail-role-heading">
+            <button type="button" class="role-btn" data-role-btn="Admin" aria-pressed="true">Admin</button>
+            <button type="button" class="role-btn" data-role-btn="Lễ tân" aria-pressed="false">Lễ tân</button>
+            <button type="button" class="role-btn" data-role-btn="Kế toán" aria-pressed="false">Kế toán</button>
+            <button type="button" id="rail-housekeeping-btn" class="role-btn" data-switch-housekeeping="true" aria-pressed="false">Buồng phòng</button>
+            <button type="button" class="role-btn" data-role-btn="Khách" aria-pressed="false">Khách</button>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main id="main-content" class="main-workspace" tabindex="-1">
+      <div class="workspace-inner">
+        <!-- Page Header -->
+        <header class="page-header">
+          <div class="page-header-copy">
+            <h1 id="hero-headline" class="page-title">Đang tải dữ liệu…</h1>
+            <p id="hero-body" class="page-lead"></p>
+          </div>
+          <div id="hero-actions" class="page-header-actions"></div>
+        </header>
+
+        <!-- Role Permission Context Banner -->
+        <div id="role-banner" class="role-banner" role="status" aria-live="polite" hidden>
+          <div class="role-banner-copy">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4" />
+              <path d="M12 8h.01" />
+            </svg>
+            <span id="role-banner-text"></span>
+          </div>
+          <button type="button" id="role-banner-reset" class="btn-ghost-sm">Quay lại Admin</button>
+        </div>
+
+        <!-- Initial Page Loading Skeleton (Auto-hides on snapshot ready) -->
+        <section id="page-loading" class="surface state-panel state-panel--loading" role="status" aria-live="polite">
+          <div class="state-loading-head">
+            <span class="state-loading-spinner" aria-hidden="true"></span>
+            <span>Đang đồng bộ tình hình vận hành khách sạn…</span>
+          </div>
+          <div class="state-skeleton-kpis" aria-hidden="true">
+            <div class="state-skeleton-card"></div>
+            <div class="state-skeleton-card"></div>
+            <div class="state-skeleton-card"></div>
+            <div class="state-skeleton-card"></div>
+          </div>
+          <div class="state-skeleton-rows" aria-hidden="true">
+            <div class="state-skeleton-row"></div>
+            <div class="state-skeleton-row"></div>
+            <div class="state-skeleton-row"></div>
+          </div>
+        </section>
+
+        <!-- Page-Level Error State Container -->
+        <div id="page-error" hidden></div>
+
+        <!-- Staff Operational Content (Hidden in Guest role; re-ordered & tailored per role) -->
+        <div id="staff-view" hidden class="workspace-stack" data-role-view="admin">
+          <!-- Block 1: Tình hình phòng hôm nay -->
+          <section class="metrics-section" aria-labelledby="heading-metrics">
+            <h2 id="heading-metrics" class="sr-only">Tình hình phòng hôm nay</h2>
+            <div id="metrics-grid" class="metrics-grid">
+              <div class="metric-cell metric-cell--primary">
+                <div class="metric-top">
+                  <span class="metric-label">Công suất phòng</span>
+                  <span class="metric-icon metric-icon--accent" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                      <polyline points="16 7 22 7 22 13" />
+                    </svg>
+                  </span>
+                </div>
+                <span class="metric-value tabular" data-metric="occupancy">75%</span>
+                <div class="metric-bar" aria-hidden="true"><span style="width:75%"></span></div>
+                <span class="metric-delta metric-delta--up tabular" data-metric-delta="occupancy">+8,3% so với hôm qua</span>
+              </div>
+
+              <div class="metric-cell">
+                <div class="metric-top">
+                  <span class="metric-label">Phòng đang ở</span>
+                  <span class="metric-icon metric-icon--ok" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" />
+                      <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" />
+                      <path d="M12 4v6" />
+                      <path d="M2 18h20" />
+                    </svg>
+                  </span>
+                </div>
+                <span class="metric-value tabular" data-metric="occupied">9</span>
+                <span class="metric-delta tabular" data-metric-delta="occupied">+1 phòng</span>
+              </div>
+
+              <div class="metric-cell">
+                <div class="metric-top">
+                  <span class="metric-label">Phòng trống</span>
+                  <span class="metric-icon metric-icon--stone" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M13 4h3a2 2 0 0 1 2 2v14" />
+                      <path d="M2 20h3" />
+                      <path d="M13 20h9" />
+                      <path d="M10 12v.01" />
+                      <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z" />
+                    </svg>
+                  </span>
+                </div>
+                <span class="metric-value tabular" data-metric="available">3</span>
+                <span class="metric-delta tabular" data-metric-delta="available">−1 phòng</span>
+              </div>
+
+              <div class="metric-cell">
+                <div class="metric-top">
+                  <span class="metric-label">Chờ nhận phòng</span>
+                  <span class="metric-icon metric-icon--warm" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                  </span>
+                </div>
+                <span class="metric-value tabular" data-metric="waiting">2</span>
+                <span class="metric-delta tabular" data-metric-delta="waiting">+1 lượt</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Priority Overdue Alert Banner (Shown whenever overdueCount > 0, before Chart) -->
+          <section id="overdue-alert-section" class="overdue-alert-banner" aria-labelledby="heading-overdue-alert" hidden>
+            <div class="overdue-alert-head">
+              <div class="overdue-alert-title-wrap">
+                <span class="overdue-alert-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" x2="12" y1="8" y2="12" />
+                    <line x1="12" x2="12.01" y1="16" y2="16" />
+                  </svg>
+                </span>
+                <h2 id="heading-overdue-alert" class="overdue-alert-heading">Cảnh báo trả phòng quá giờ</h2>
+              </div>
+              <span id="overdue-alert-count" class="status-badge status-badge--danger tabular">1 phòng quá giờ</span>
+            </div>
+            <ul id="overdue-alert-list" class="overdue-alert-list"></ul>
+          </section>
+
+          <!-- Admin Executive Pulse Strip (Visible ONLY in Admin role) -->
+          <section id="admin-pulse-section" class="role-pulse-section" aria-labelledby="heading-admin-pulse" hidden>
+            <h2 id="heading-admin-pulse" class="sr-only">Tóm tắt điều hành toàn khách sạn</h2>
+            <div id="admin-pulse-grid" class="role-pulse-grid"></div>
+          </section>
+
+          <!-- Reception Front-Desk Priority Strip (Visible ONLY in Lễ tân role) -->
+          <section id="reception-tasks-section" class="surface role-focus-panel" aria-labelledby="heading-reception-tasks" hidden>
+            <div class="section-header">
+              <div>
+                <h2 id="heading-reception-tasks" class="section-title">Ưu tiên trực quầy hôm nay</h2>
+                <p id="reception-tasks-subtitle" class="section-subtitle">Theo dõi yêu cầu dịch vụ từ khách, tình trạng phòng cần dọn và ca quầy hiện tại.</p>
+              </div>
+              <div class="role-focus-links">
+                <a href="dat-phong.html" class="btn-ghost-sm">Đặt phòng mới</a>
+                <a href="buong-phong.html" class="btn-ghost-sm">Buồng phòng</a>
+              </div>
+            </div>
+            <div id="reception-tasks-grid" class="role-focus-grid"></div>
+          </section>
+
+          <!-- Block 2 & 3: Chart (2/3) + Day Detail Inspector (1/3) -->
+          <div id="analytics-section" class="analytics-grid">
+            <section class="surface chart-surface" aria-labelledby="heading-chart">
+              <div class="section-header">
+                <div>
+                  <h2 id="heading-chart" class="section-title">Biểu đồ công suất phòng</h2>
+                  <p id="chart-range-subtitle" class="section-subtitle">7 ngày từ 20/12 đến 26/12/2026</p>
+                </div>
+                <div class="segmented" role="group" aria-label="Khoảng thời gian biểu đồ">
+                  <button type="button" class="segmented-btn" data-chart-range="7" aria-pressed="true">7 ngày</button>
+                  <button type="button" class="segmented-btn" data-chart-range="30" aria-pressed="false">30 ngày</button>
+                </div>
+              </div>
+
+              <div class="chart-legend-row">
+                <span class="legend-item">
+                  <span class="legend-swatch" aria-hidden="true"></span>
+                  <span>Tỷ lệ có khách / 12 phòng</span>
+                </span>
+              </div>
+
+              <div id="chart-stage" class="chart-stage">
+                <svg
+                  id="occupancy-chart-svg"
+                  class="chart-svg"
+                  viewBox="0 0 680 232"
+                  role="group"
+                  aria-label="Biểu đồ công suất phòng tương tác theo ngày. Chọn một nút ngày hoặc dùng phím mũi tên trái phải để đổi ngày."
+                ></svg>
+                <div id="chart-tooltip" class="chart-tooltip" role="status" aria-hidden="true"></div>
+              </div>
+
+              <div class="chart-day-nav" role="group" aria-label="Điều hướng ngày trên biểu đồ">
+                <button type="button" id="chart-prev-day" class="chart-nav-btn" aria-label="Chọn ngày trước">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                  <span class="chart-nav-btn-label">Trước</span>
+                </button>
+                <div class="chart-day-select-wrap">
+                  <label for="chart-day-select" class="sr-only">Chọn ngày để xem chi tiết</label>
+                  <select id="chart-day-select" class="chart-day-select tabular"></select>
+                </div>
+                <button type="button" id="chart-next-day" class="chart-nav-btn" aria-label="Chọn ngày sau">
+                  <span class="chart-nav-btn-label">Sau</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
+
+              <details class="chart-data-details">
+                <summary>Xem bảng số liệu và chọn ngày</summary>
+                <div class="chart-data-table-wrap">
+                  <table class="data-table chart-data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Ngày</th>
+                        <th scope="col">Thứ</th>
+                        <th scope="col">Phòng đang ở</th>
+                        <th scope="col">Công suất</th>
+                        <th scope="col">Chọn ngày</th>
+                      </tr>
+                    </thead>
+                    <tbody id="chart-data-tbody"></tbody>
+                  </table>
+                </div>
+              </details>
+            </section>
+
+            <!-- Block 3: Chi tiết ngày đã chọn -->
+            <section class="surface day-detail-surface" aria-labelledby="heading-day-detail" aria-live="polite">
+              <div class="section-header">
+                <div>
+                  <h2 id="heading-day-detail" class="section-title">Chi tiết ngày đã chọn · 26/12</h2>
+                  <p id="day-detail-weekday" class="section-subtitle">Thứ Bảy · Tình hình vận hành hôm nay</p>
+                </div>
+                <button type="button" id="jump-today-btn" class="btn-ghost-sm" hidden>Về 26/12</button>
+              </div>
+
+              <ul id="day-detail-list" class="day-detail-list"></ul>
+            </section>
+          </div>
+
+          <!-- Accounting Billing & Reconciliation Workspace (Visible ONLY in Kế toán role) -->
+          <section id="accounting-section" class="surface accounting-panel" aria-labelledby="heading-accounting" hidden>
+            <div class="section-header">
+              <div>
+                <h2 id="heading-accounting" class="section-title">Đối chiếu thanh toán trong ngày · 26/12</h2>
+                <p id="accounting-subtitle" class="section-subtitle">Theo dõi công nợ mở, thực thu trong ngày, trạng thái ca quầy và hồ sơ chờ đối chiếu.</p>
+              </div>
+              <div class="role-focus-links">
+                <button type="button" class="btn-secondary" id="accounting-stay" hidden>Xem hóa đơn</button>
+                <a href="thanh-toan.html" class="btn-ghost-sm">Folio &amp; Hóa đơn</a>
+                <a href="bao-cao.html" class="btn-ghost-sm">Báo cáo &amp; Ca</a>
+              </div>
+            </div>
+            <div id="accounting-kpis" class="accounting-kpis"></div>
+            <div id="accounting-folios-wrap" class="accounting-folios-wrap" hidden>
+              <div class="accounting-subhead">
+                <h3 class="accounting-subtitle-heading">Hồ sơ cần đối chiếu &amp; thu nợ</h3>
+                <span id="accounting-folios-badge" class="status-badge status-badge--info tabular">0 hồ sơ</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table accounting-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Hồ sơ / Khách</th>
+                      <th scope="col">Phòng</th>
+                      <th scope="col" class="col-num">Tổng phát sinh</th>
+                      <th scope="col" class="col-num">Đã thu</th>
+                      <th scope="col" class="col-num">Số dư</th>
+                      <th scope="col">Đối chiếu</th>
+                    </tr>
+                  </thead>
+                  <tbody id="accounting-folios-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Block 4 & 5: Departures/Overdue Table + Arrivals List -->
+          <div id="operations-section" class="operations-grid">
+            <!-- Block 4: Khách sắp rời và quá giờ -->
+            <section class="surface departures-surface" aria-labelledby="heading-departures">
+              <div class="section-header">
+                <div>
+                  <h2 id="heading-departures" class="section-title">Khách sắp rời & quá giờ</h2>
+                </div>
+                <span id="departures-count-badge" class="status-badge status-badge--danger tabular">1 quá giờ · 2 sắp trả</span>
+              </div>
+
+              <div class="table-wrap table-wrap--cards">
+                <table class="data-table departures-table">
+                  <thead>
+                    <tr>
+                      <th scope="col" class="col-th-static">Khách lưu trú</th>
+                      <th scope="col" class="col-th-sort" aria-sort="none" id="th-room">
+                        <button type="button" class="sort-btn" data-sort-stays="room">
+                          <span>Phòng</span>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m7 15 5 5 5-5" />
+                            <path d="m7 9 5-5 5 5" />
+                          </svg>
+                        </button>
+                      </th>
+                      <th scope="col" class="col-th-sort" aria-sort="ascending" id="th-checkout">
+                        <button type="button" class="sort-btn" data-sort-stays="checkoutTime">
+                          <span>Giờ trả</span>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m7 15 5 5 5-5" />
+                            <path d="m7 9 5-5 5 5" />
+                          </svg>
+                        </button>
+                      </th>
+                      <th scope="col" class="col-th-static">Trạng thái</th>
+                      <th scope="col" class="col-th-static">Hồ sơ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="departures-tbody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Block 5: Khách dự kiến đến -->
+            <section class="surface" aria-labelledby="heading-arrivals">
+              <div class="section-header">
+                <div>
+                  <h2 id="heading-arrivals" class="section-title">Khách dự kiến đến</h2>
+                </div>
+                <span id="arrivals-count-badge" class="status-badge status-badge--info tabular">2 lượt chờ</span>
+              </div>
+
+              <ul id="arrivals-list" class="arrivals-list"></ul>
+            </section>
+          </div>
+        </div>
+
+        <!-- Dedicated Guest Self-Service Portal (Visible ONLY when Role = Khách) -->
+        <section id="guest-view" class="guest-portal-grid" aria-labelledby="heading-guest-booking" hidden>
+          <article id="guest-booking-card" class="surface guest-card-main">
+            <div class="guest-room-banner" id="guest-room-banner">
+              <div class="guest-room-fallback" aria-hidden="true">
+                <span class="guest-fallback-icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" />
+                    <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" />
+                    <path d="M12 4v6" />
+                    <path d="M2 18h20" />
+                  </svg>
+                </span>
+                <span id="guest-fallback-title" class="guest-fallback-title"></span>
+                <span id="guest-fallback-sub" class="guest-fallback-sub">Khách sạn An Nhiên · Không gian nghỉ dưỡng yên tĩnh</span>
+              </div>
+              <img
+                id="guest-room-img"
+                src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=80"
+                alt="Phòng Tiêu chuẩn Đôi tại Khách sạn An Nhiên"
+                loading="lazy"
+              />
+              <div class="guest-banner-badges" aria-hidden="true">
+                <span id="guest-banner-tag" class="guest-banner-pill">Đơn gần nhất</span>
+                <span id="guest-banner-rate" class="guest-banner-pill guest-banner-pill--price tabular"></span>
+              </div>
+            </div>
+
+            <div class="section-header guest-card-head">
+              <div>
+                <h2 id="heading-guest-booking" class="section-title">Đặt phòng của bạn</h2>
+                <p id="guest-booking-subtitle" class="section-subtitle"></p>
+              </div>
+              <span id="guest-booking-status" class="status-badge status-badge--info"></span>
+            </div>
+
+            <dl class="guest-summary-list">
+              <div class="guest-field">
+                <dt>Phòng đã giữ</dt>
+                <dd id="guest-room-value"></dd>
+              </div>
+              <div class="guest-field">
+                <dt id="guest-arrival-label">Giờ nhận phòng dự kiến</dt>
+                <dd id="guest-arrival-time" class="tabular"></dd>
+              </div>
+              <div class="guest-field">
+                <dt>Thời gian lưu trú</dt>
+                <dd id="guest-stay-duration" class="tabular"></dd>
+              </div>
+              <div class="guest-field">
+                <dt id="guest-deposit-label">Thanh toán &amp; tổng tiền</dt>
+                <dd id="guest-deposit-value" class="tabular"></dd>
+              </div>
+            </dl>
+
+            <div id="guest-bill-breakdown" class="guest-bill-breakdown tabular" aria-label="Bảng kê chi tiết chi phí lưu trú"></div>
+
+            <div id="guest-balance-strip" class="guest-balance-strip tabular">
+              <span id="guest-balance-note" class="guest-balance-note"></span>
+              <strong id="guest-balance-amount" class="guest-balance-amount"></strong>
+            </div>
+
+            <div class="guest-actions-row">
+              <button type="button" id="guest-open-booking-btn" class="btn-secondary">Xem chi tiết</button>
+              <button type="button" id="guest-book-more-btn" class="btn-subtle">Đặt thêm phòng</button>
+            </div>
+          </article>
+
+          <!-- Empty State when Guest has no active reservations yet -->
+          <article id="guest-empty-card" class="surface guest-empty-card" hidden>
+            <div class="guest-empty-hero">
+              <span class="guest-empty-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" />
+                  <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" />
+                  <path d="M12 4v6" />
+                  <path d="M2 18h20" />
+                </svg>
+              </span>
+              <div>
+                <h2 class="section-title">Bắt đầu kỳ nghỉ tại An Nhiên</h2>
+                <p class="section-subtitle">Bạn chưa có đơn đặt phòng nào. Chọn ngày nhận – trả phòng để xem ngay phòng khả dụng và giá trọn gói.</p>
+              </div>
+            </div>
+            <div id="guest-empty-rates" class="guest-empty-rates"></div>
+            <div class="guest-actions-row">
+              <button type="button" id="guest-empty-book-btn" class="btn-primary">Đặt phòng ngay</button>
+              <a href="#lich-phong" class="btn-secondary">Xem phòng trống hôm nay</a>
+            </div>
+          </article>
+
+          <aside class="guest-side-stack" aria-labelledby="heading-guest-help">
+            <section id="guest-services" class="surface guest-orders-card" hidden aria-label="Dịch vụ tại phòng"></section>
+            <section id="guest-other-section" class="surface guest-orders-card" aria-labelledby="heading-guest-orders" hidden>
+              <div class="section-header guest-other-header">
+                <div>
+                  <h2 id="heading-guest-orders" class="section-title">Đơn đặt phòng khác</h2>
+                  <p class="section-subtitle">Chọn đơn để xem chi tiết lịch trình và công nợ</p>
+                </div>
+                <span id="guest-other-count" class="status-badge status-badge--info tabular">0 đơn</span>
+              </div>
+              <div id="guest-other-bookings" class="guest-orders-list" hidden></div>
+            </section>
+
+            <section class="surface guest-card-side">
+              <h2 id="heading-guest-help" class="section-title">Hỗ trợ nhận phòng</h2>
+              <p class="section-subtitle">Thông tin riêng tư dành cho kỳ lưu trú của bạn tại An Nhiên.</p>
+              <ul class="day-detail-list guest-help-list">
+                <li class="day-detail-item">
+                  <span id="guest-room-status-heading" class="day-detail-heading">Tình trạng phòng 103</span>
+                  <p id="guest-room-status-desc" class="day-detail-desc">Phòng đã dọn sạch và sẵn sàng bàn giao từ 14:00 hôm nay.</p>
+                </li>
+                <li class="day-detail-item">
+                  <span class="day-detail-heading">Phòng sẵn sàng hôm nay</span>
+                  <p id="guest-available-desc" class="day-detail-desc">Còn 1 phòng sẵn sàng đặt hôm nay.</p>
+                  <a href="#lich-phong" class="inline-action-link inline-action-link--accent">Xem phòng trống hôm nay</a>
+                </li>
+                <li class="day-detail-item guest-policy-item">
+                  <span class="day-detail-heading">Quy định lưu trú tiêu chuẩn</span>
+                  <p class="day-detail-desc tabular">Nhận phòng từ 14:00 · Trả phòng trước 12:00 · Giá niêm yết đã gồm 10% VAT.</p>
+                </li>
+              </ul>
+            </section>
+          </aside>
+        </section>
+
+        <!-- Quiet Utility Footer (Single Reset Control, Zero Clutter) -->
+        <footer class="workspace-footer" aria-label="Trạng thái phiên và vai trò">
+          <div class="workspace-footer-info">
+            <span class="footer-role-pill" id="current-role-value">Admin</span>
+            <span id="current-role-desc" class="workspace-footer-desc">Quyền quản trị đầy đủ</span>
+            <span class="workspace-footer-sep" aria-hidden="true">·</span>
+            <span class="workspace-footer-meta tabular">Phiên 12:30, 26/12/2026</span>
+          </div>
+          <button type="button" id="panel-reset-btn" class="btn-reset-quiet">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Khôi phục dữ liệu mẫu</span>
+          </button>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- Slide-Over Detail, Schedule & Roadmap Drawer (<dialog>) -->
+  <dialog id="record-dialog" class="record-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-subtitle">
+    <div class="dialog-header">
+      <div>
+        <h2 id="dialog-title" class="dialog-title">Chi tiết hồ sơ</h2>
+        <p id="dialog-subtitle" class="dialog-subtitle"></p>
+      </div>
+      <button type="button" id="dialog-close-btn" class="dialog-close" aria-label="Đóng hộp thoại chi tiết">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+    <div id="dialog-body" class="dialog-body"></div>
+  </dialog>
+
+  <!-- Accessible Live Toast -->
+  <div id="app-toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>
